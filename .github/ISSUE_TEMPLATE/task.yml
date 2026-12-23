@@ -1,0 +1,23 @@
+name: 작업 (문서·설정·정리)
+description: 기능이나 버그가 아닌 작업 (문서 작성, 설정, 리팩터링 등)
+title: "[작업] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목적
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: 할 일
+      placeholder: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 결과물
+      placeholder: docs/02-요구사항.md
