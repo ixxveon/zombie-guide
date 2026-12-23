@@ -1,0 +1,36 @@
+name: 기능
+description: 새 기능을 만들 때
+title: "[기능] "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: 유저 스토리
+      description: "사용자는 ~할 수 있다"
+      placeholder: 사용자는 영상 링크에 시간과 메모로 책갈피를 달 수 있다
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: 할 일
+      placeholder: |
+        - [ ] DB 테이블
+        - [ ] API
+        - [ ] 화면
+        - [ ] 테스트
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 기준
+      description: 무엇이 되면 끝났다고 할 수 있나요?
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: 참고
+      description: 관련 문서(docs/), ADR, 이슈 링크

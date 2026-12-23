@@ -13,8 +13,20 @@
 ## 결정과 기록
 - 기술 선택: 선택지 2~3개 + 장단점 제시 → 결정은 사용자 → 이유는 `docs/adr/`에 기록
 - 작업 문서는 `docs/`에 md. 보여 주는 문서(기획서 등)는 HTML 버전도 함께
-- 기능 하나 = 이슈 하나 = 브랜치 하나(`feature/이슈번호-기능`) = PR 하나
 - 커밋·푸시·레포 생성 등 밖으로 나가는 작업은 반드시 사용자에게 먼저 묻기
+
+## GitHub 작업 방식
+- 작업 하나 = 이슈 하나 = 브랜치 하나 = PR 하나. main에 직접 올리지 않는다 (main 보호 규칙으로 막혀 있음)
+- 브랜치 이름: `종류/이슈번호-짧은설명` (예: `feature/7-bookmark-api`, `docs/2-requirements`, `chore/1-github-setup`)
+- 커밋 메시지: `종류: 무엇을 했는지` (종류 = feat, fix, docs, test, refactor, chore)
+- 커밋·PR에 AI 공동 작성자(Co-Authored-By)나 "Generated with ..." 문구를 넣지 않는다
+- PR은 `.github/pull_request_template.md` 양식대로, 본문에 `Closes #이슈번호`. 머지는 Squash merge, 머지는 사용자가 한다
+- 라벨: 이슈마다 종류 1개 + 영역 1개(없으면 생략) + 우선순위 1개
+  - 종류: `feature` `bug` `docs` `test` `refactor` `chore`
+  - 영역: `backend` `frontend` `ai` `infra`
+  - 우선순위: `P1-꼭` `P2-보통` `P3-나중`
+- 마일스톤: M1 기획·설계(~12/28), M2 환경 세팅(~12/31), M3 MVP 개발(~1/11), M4 테스트·배포(~1/14), M5 사용자 테스트·개선(~1/20)
+- 릴리스: 첫 배포 `v1.0.0`, 피드백 반영 `v1.1.0`
 
 ## 지킬 선 (금지)
 - 게임 자체, 로고·이미지·캐릭터·게임 화면 사용 금지. 모든 화면에 "비공식 팬 서비스" 표시

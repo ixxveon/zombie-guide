@@ -1,0 +1,12 @@
+# 줄바꿈을 LF로 통일 (윈도우·맥·리눅스 어디서 작업해도 같게)
+* text=auto eol=lf
+
+# 윈도우 전용 스크립트는 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 바이너리
+*.png binary
+*.jpg binary
+*.webp binary
+*.jar binary
