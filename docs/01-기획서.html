@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. 기획서 — 좀비고 공략 영상 책갈피 + AI 가이드 (가칭)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #fff; --text: #1f2328; --muted: #656d76;
+    --line: #e4e4e0; --accent: #2f6f4f; --accent-soft: #e8f2ec; --warn: #fff4e0; --warn-line: #e8b65a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161817; --card:#1f2221; --text:#e6e6e3; --muted:#9a9f9c; --line:#333735;
+      --accent:#7cc39c; --accent-soft:#22332a; --warn:#33291a; --warn-line:#a37c3a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height:1.7; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  .badge { display:inline-block; background:var(--warn); border:1px solid var(--warn-line);
+    padding:6px 12px; border-radius:6px; font-size:14px; }
+  h1 { font-size: 30px; margin: 16px 0 4px; letter-spacing:-0.5px; }
+  .sub { color: var(--muted); margin:0 0 24px; }
+  .hero { background:var(--accent-soft); border-left:4px solid var(--accent); padding:18px 22px;
+    border-radius:8px; font-size:18px; font-weight:600; margin: 24px 0 8px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding: 24px 28px; margin: 20px 0; }
+  h2 { font-size: 20px; margin: 0 0 14px; }
+  h2 .n { color: var(--accent); margin-right: 6px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  table { width:100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align:left; padding: 9px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight:600; font-size: 13px; }
+  .meta td:first-child { color: var(--muted); width: 140px; }
+  .analogy { color: var(--muted); font-size: 14.5px; border-left:3px solid var(--line); padding-left:12px; margin: 12px 0 0; }
+  .tip { background: var(--accent-soft); padding: 10px 14px; border-radius: 6px; font-size: 14.5px; margin-top: 14px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid h3 { margin: 0 0 6px; }
+  .pending { color: var(--warn-line); font-weight: 600; }
+  code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 13.5px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0 4px; font-size:14px; }
+  .flow span { background: var(--bg); border:1px solid var(--line); padding: 6px 10px; border-radius: 6px; }
+  .flow b { color: var(--muted); }
+  .chat { border:1px solid var(--line); border-radius:8px; padding: 14px 16px; margin-top: 12px; font-size: 15px; }
+  .chat .q { font-weight: 600; margin-bottom: 8px; }
+  .chat .a { background: var(--accent-soft); padding: 10px 12px; border-radius: 6px; }
+  .chat .src { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+  .rest td { color: var(--muted); }
+  .key { background: var(--warn); }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } section { padding: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">⚠️ 비공식 팬 서비스 · 게임 개발사·운영사와 무관 · 게임 로고·이미지·캐릭터 미사용</span>
+  <h1>좀비고 공략 영상 책갈피 + AI 가이드 <span style="color:var(--muted);font-weight:400">(가칭)</span></h1>
+  <p class="sub">01. 기획서 · 초안 v0.2 · 2026-12-21 (수정 2026-12-23) · 작성 가연</p>
+
+  <div class="hero">좀비고 공략 영상에 사용자가 "몇 분 몇 초에 뭐가 나오는지" 책갈피를 달아 두고, 질문하면 AI가 그 책갈피를 근거로 딱 맞는 영상의 딱 맞는 장면을 찾아 주는 서비스.</div>
+  <p class="analogy">비유: 두꺼운 요리책을 통째로 주는 대신, 포스트잇을 붙여 "여기 펴세요" 하고 건네주는 것.</p>
+
+  <section>
+    <table class="meta">
+      <tr><td>단계</td><td>1단계 기획 (전체 11단계 중)</td></tr>
+      <tr><td>프로젝트 기간</td><td>2026-12-23 ~ 2027-01-20 (약 4주, 12/29~30·1/1 휴식)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>문제 — 왜 만드나?</h2>
+    <p>새 콘텐츠나 막히는 단계에서 공략이 필요할 때:</p>
+    <ol>
+      <li>네이버 카페에 검색한다 → 글이 많고, 오래된 글·잡담이 섞여 있다</li>
+      <li>유튜브에서 찾는다 → 맞는 영상을 고르기 어렵고, <b>영상 안에서 원하는 장면까지 넘기는 데</b> 오래 걸린다</li>
+      <li>결국 <b>여러 곳을 돌아다니며 오래 걸린다</b></li>
+    </ol>
+    <p class="tip"><b>핵심:</b> 영상으로 보는 것 자체는 불편하지 않다. 게임 공략은 위치·동선처럼 눈으로 봐야 빠른 정보가 많아서 오히려 영상이 낫다. 불편한 건 <b>맞는 영상과 맞는 장면을 찾는 과정</b>이다.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>사용자 — 누구를 위해?</h2>
+    <table>
+      <tr><th>구분</th><th>설명</th></tr>
+      <tr><td>주 사용자</td><td>막히는 단계에서 <b>맞는 공략 장면을 빨리 보고 싶은</b> 좀비고 유저</td></tr>
+      <tr><td>부 사용자</td><td>공략 영상을 알고 있어서 <b>책갈피를 달아 남기고 싶은</b> 사람 (책갈피 작성자)</td></tr>
+    </table>
+    <p class="tip">대표 상황<br>· "디비전3 하드모드 4단계에서 계속 막혀. 영상을 처음부터 보지 않고 그 단계 장면만 바로 보고 싶어."<br>· "마법고 빛 심화수업을 못 깨겠어. 영상 여러 개 뒤지기 귀찮아."</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>해결 방법 — 무엇을 만드나?</h2>
+    <table>
+      <tr><th>기능</th><th>설명</th><th>비유</th></tr>
+      <tr><td>① 콘텐츠별 영상 모음</td><td>콘텐츠(예: 디비전3, 마법고)를 고르면 공략 영상과 책갈피가 모여 있다</td><td>책장에서 칸을 고르면 그 주제 책이 모여 있음</td></tr>
+      <tr><td>② 영상 책갈피 작성</td><td>유튜브 링크 + <b>시간(예: 3:20)</b> + 짧은 메모를 단다</td><td>책에 포스트잇 붙이기</td></tr>
+      <tr><td>③ AI 질문 (RAG)</td><td>질문하면 AI가 <b>책갈피 메모만 근거로</b> 맞는 장면을 찾는다</td><td>사서가 포스트잇을 보고 "이 책 이 쪽이요"</td></tr>
+      <tr><td>④ 장면 링크 + 핵심 한 줄</td><td>"이 영상 3:20부터 보세요" + 핵심 한 줄 + 근거 책갈피</td><td>펼친 쪽을 바로 건네줌</td></tr>
+    </table>
+    <div class="flow">
+      <span>질문</span><b>→</b><span>관련 책갈피 찾기</span><b>→</b><span>책갈피를 근거로 AI 답변</span><b>→</b><span>장면 링크 + 핵심 한 줄</span>
+    </div>
+
+    <h3>질문 → 답 예시</h3>
+    <div class="chat">
+      <div class="q">Q. 마법고 빛 심화수업 어떻게 깨?</div>
+      <div class="a">이 영상 <b>3:20부터</b> 보세요. 2단계는 기둥을 왼쪽부터 오른쪽 순서로 켭니다.</div>
+      <div class="src">근거: 책갈피 "빛 심화수업 2단계, 기둥 순서 왼→오" · 링크를 누르면 그 장면부터 재생</div>
+    </div>
+
+    <p class="tip"><b>RAG를 한 줄로:</b> AI가 자기 기억으로 대충 답하지 않고, 먼저 관련 자료를 찾아 읽은 뒤 그걸 근거로 답하는 방식. <b>오픈북 시험</b>과 비슷하다. 이 서비스에서 "책"은 <b>사용자가 쓴 책갈피 메모</b>다.<br>근거 책갈피가 없으면 <b>"관련 공략이 없어요"</b>라고 답한다 (지어내지 않는다).</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>데이터 정책 — 지킬 선</h2>
+    <table>
+      <tr><th>원칙</th><th>내용</th><th>이유</th></tr>
+      <tr><td>크롤링 안 함</td><td>네이버 카페·유튜브 내용을 긁어 오지 않는다</td><td>저작권, 이용약관</td></tr>
+      <tr><td>사용자 작성만 근거</td><td>AI는 사용자가 직접 쓴 책갈피 메모만 근거로 쓴다</td><td>출처 명확, 권리 문제 없음</td></tr>
+      <tr><td>유튜브는 링크만</td><td>링크(+시작 시간)로만 연결. 영상 내용·자막은 가져오지 않음</td><td>영상 복제 방지. 자막은 영상 주인 허락이 필요한 영역</td></tr>
+      <tr><td>게임 자산 사용 안 함</td><td>로고·이미지·캐릭터·게임 화면을 쓰지 않는다</td><td>저작권·상표권</td></tr>
+      <tr><td>비공식 표시</td><td>모든 화면에 "비공식 팬 서비스" 표시</td><td>공식 서비스로 오해 방지</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>범위 — 이번 4주</h2>
+    <h3 style="margin-top:0">공략 대상: 스토리 모드 + 지금 열린 시즌 콘텐츠</h3>
+    <p style="margin:0 0 8px">공략이 필요한 건 정해진 순서·퀘스트·위치가 있는 콘텐츠다. 잘 숨고 잘 피하는 컨트롤 위주 모드는 외울 공략이 거의 없어서 뺀다.</p>
+    <h3>게임 구조 (채널 → 모드)</h3>
+    <div class="flow">
+      <span>채널 선택</span><b>→</b><span>자유 채널</span><b>→</b><span>방 만들 때 모드 선택<br><small>스토리 / 컨트롤 위주</small></span>
+    </div>
+    <div class="flow" style="margin-bottom:8px">
+      <span>채널 선택</span><b>→</b><span>마법고 채널 (시즌 콘텐츠, 따로 있음)</span>
+    </div>
+    <p class="analogy" style="margin-bottom:14px">비유: 자유 채널은 보드게임 카페다. 들어가서 테이블(방)을 잡고 어떤 게임(모드)을 할지 고른다. 마법고는 카페 옆에 기간 한정으로 열린 방탈출 테마관이다.</p>
+    <table style="margin-bottom:8px">
+      <tr><th>구분</th><th>들어가는 곳</th><th>콘텐츠</th></tr>
+      <tr><td>✅ 스토리 모드</td><td>자유 채널 → 방 만들 때 선택</td><td>디비전 1·2·3, 아포칼립스, 진격의 좀비 0·1·2·3, 히어로즈 1·2·3·4, 크리스마스 홈파티 대작전 2</td></tr>
+      <tr><td>✅ 시즌 한정 대규모 콘텐츠<br><span style="color:var(--muted);font-size:13px">지금 열린 것만</span></td><td>별도 채널</td><td>마법고</td></tr>
+      <tr><td>⏸️ 나중에 (지난 시즌)</td><td>(지금 없음)</td><td>엘프고</td></tr>
+      <tr><td>❌ 컨트롤 위주 모드 (대상 아님)</td><td>자유 채널 → 방 만들 때 선택</td><td>노리미트, 서바이벌 서커스, 방과 후 파티, 감염, 경찰과 도둑 클래식, 경찰과 도둑, 점령전, 듀얼, 폭탄</td></tr>
+      <tr><td>❌ 공략이 없는 채널 (대상 아님)</td><td>별도 채널</td><td>좀비고 메이커(유저 제작 맵), 광장(대화 공간)</td></tr>
+    </table>
+    <p class="analogy" style="margin-bottom:18px">비유: 방탈출 게임은 "어디에 열쇠가 있는지" 공략이 의미 있지만, 술래잡기는 공략보다 순발력이다. 지난 시즌(엘프고)은 다시 열리거나 MVP 이후 여유가 있을 때 추가한다.</p>
+    <h3>책갈피 분류 구조 (4칸)</h3>
+    <p style="margin:0 0 8px">책갈피를 <b>종류 → 콘텐츠 → 난이도 → 세부</b> 순서로 나눈다. 핸드폰 사진첩을 앨범으로 나누는 것과 같다.</p>
+    <div class="flow">
+      <span>1. 종류<br><small>스토리 / 시즌</small></span><b>→</b><span>2. 콘텐츠<br><small>디비전3, 마법고…</small></span><b>→</b><span>3. 난이도<br><small>이지/노말/하드/없음</small></span><b>→</b><span>4. 세부 (직접 적기)<br><small>악몽 4단계, 빛 심화수업…</small></span>
+    </div>
+    <table style="margin-top:10px">
+      <tr><th>예시</th><th>종류</th><th>콘텐츠</th><th>난이도</th><th>세부</th></tr>
+      <tr><td>📄</td><td>스토리 모드</td><td>디비전3</td><td>하드</td><td>악몽 4단계</td></tr>
+      <tr><td>📄</td><td>스토리 모드</td><td>아포칼립스</td><td>노말</td><td>지하감옥 보스전</td></tr>
+      <tr><td>📄</td><td>시즌 콘텐츠</td><td>마법고</td><td>없음</td><td>빛 심화수업</td></tr>
+    </table>
+    <p style="margin:14px 0 6px"><b>세부를 직접 적게 한 이유:</b> 콘텐츠마다 안쪽 구조가 달라서, 전부 폴더로 만들면 모양이 제각각이 된다.</p>
+    <table>
+      <tr><th>콘텐츠</th><th>안쪽 구조</th></tr>
+      <tr><td>스토리 모드 전체</td><td>이지 / 노말 / 하드 난이도가 있다</td></tr>
+      <tr><td>디비전 1·2·3</td><td>하드 안에 <b>악몽 1~4단계</b>가 있다</td></tr>
+      <tr><td>아포칼립스</td><td>시작할 때 <b>시나리오</b>(지하감옥 / 아트홀 / 학교운동장)를 고르고, 그에 따라 첫 스테이지와 보스전이 달라진다</td></tr>
+      <tr><td>마법고</td><td>난이도·단계가 없다. <b>수업 이름</b> 등으로 나뉜다</td></tr>
+    </table>
+    <p class="tip" style="margin-bottom:18px">이 구조가 좋은 이유: ① 사람이 폴더를 눌러 찾기 쉽다 ② AI가 "마법고" 질문이면 마법고 책갈피 안에서만 찾아 덜 헷갈린다.</p>
+    <div class="grid">
+      <div><h3>✅ 할 것 (MVP 후보)</h3>
+        <ul><li>콘텐츠 목록 보기</li><li>영상 책갈피 작성·조회</li><li>책갈피 검색</li><li>AI 질문 + 장면 링크 + 근거 표시</li></ul></div>
+      <div><h3>🚫 안 할 것</h3>
+        <ul><li>컨트롤 위주 모드의 공략</li><li>크롤링, 영상 요약, 자막 수집</li><li>영상·게임 화면 업로드</li><li>실시간 채팅, 랭킹, 모바일 앱</li></ul></div>
+    </div>
+    <p class="analogy">MVP = 쓸 수 있는 가장 작은 버전. 처음부터 자동차를 만들지 않고, 일단 굴러가는 킥보드부터 만드는 것.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span>성공 기준</h2>
+    <table>
+      <tr><th>지표</th><th>목표</th><th>확인 방법</th></tr>
+      <tr><td>속도</td><td>질문 후 <b>30초 안에</b> 원하는 장면을 본다</td><td>사용자 테스트 시간 측정</td></tr>
+      <tr><td>만족</td><td>테스트 유저 <b>5명 중 4명</b>이 "카페·유튜브 검색보다 빠르다"</td><td>사용자 테스트 설문</td></tr>
+      <tr><td>AI 품질</td><td>질문 10개 중 <b>맞는 영상·장면을 알려 준 답 8개 이상, 지어낸 답 0개</b></td><td>8단계 테스트에서 직접 채점</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span>결정 기록</h2>
+    <table>
+      <tr><th>#</th><th>질문</th><th>결정</th><th>이유</th></tr>
+      <tr class="key"><td>1</td><td>서비스 방향</td><td><b>영상 책갈피 + AI</b><br><span style="font-size:13px">(글 공략 AI → 변경)</span></td><td>내가 쓴 글 공략은 나만의 방식이라 다른 사람에겐 안 맞을 수 있음. 게임 공략은 영상이 더 빠르고 정확함</td></tr>
+      <tr><td>2</td><td>공략 대상 범위</td><td><b>스토리 모드 + 지금 열린 시즌 콘텐츠(마법고)</b></td><td>컨트롤 위주 모드는 외울 공략이 거의 없음. 지난 시즌은 지금 필요한 사람이 적고, 작게 시작하기 위해</td></tr>
+      <tr><td>3</td><td>책갈피를 나누는 구조</td><td><b>종류 → 콘텐츠 → 난이도 → 세부(직접 적기)</b></td><td>콘텐츠마다 안쪽 구조(악몽 단계, 시나리오, 수업)가 달라서 공통 3칸만 목록으로, 나머지는 자유 입력</td></tr>
+      <tr><td>4</td><td>실제로 하고 싶은 질문 예시</td><td><b>결정</b> (아래 표 5개)</td><td>실제로 유튜브에 검색해 본 것들</td></tr>
+      <tr><td>5</td><td>처음에 직접 넣을 데이터 양</td><td><b>영상 5~10개</b><br><span style="font-size:13px">(영상마다 책갈피 여러 개)</span></td><td>전체 공략이 매우 많아서 작게 시작</td></tr>
+      <tr><td>6</td><td>서비스(사이트) 이름</td><td><b>레포는 <code>zombie-guide</code></b><br><span style="font-size:13px">사이트 이름은 9단계 배포 전까지 결정 (지금은 가칭)</span></td><td>이름 때문에 진행을 멈추지 않기. 레포 이름은 나중에 바꿔도 자동 연결됨</td></tr>
+      <tr><td>7</td><td>유튜브 영상 추천</td><td><b>책갈피 방식이 핵심 기능이 됨</b></td><td>자동 검색 API는 2단계에서 우선순위 결정</td></tr>
+      <tr class="key"><td>8</td><td>데이터 모으는 방법</td><td><b>A. 직접 책갈피 작성</b><br><span style="font-size:13px">(처음 영상 5~10개)</span></td><td>약관·저작권 문제 없음. 책갈피는 "시간 + 한 줄"이라 영상 하나에 5~10분. 공개 후엔 다른 사용자가 보태는 구조</td></tr>
+    </table>
+    <h3>데이터 모으는 방법 — 검토한 선택지</h3>
+    <table>
+      <tr><th></th><th>방법</th><th>결과</th></tr>
+      <tr><td>A</td><td>직접 책갈피 작성</td><td>✅ <b>채택</b></td></tr>
+      <tr><td>B</td><td>A + 유튜브 공식 API로 영상 설명란의 시간표를 불러와 책갈피 초안 자동 채우기</td><td>⏸️ 나중에 (2단계에서 검토)</td></tr>
+      <tr><td>C</td><td>카페·유튜브 크롤링</td><td>❌ 안 함 (약관·저작권 위반 위험, 면접에서 약점)</td></tr>
+    </table>
+    <p class="analogy">게임 용어(스매셔 등)를 전부 분류로 만들 필요는 없다. 메모에 적어 두면 AI가 뜻이 비슷한 메모를 찾아 답한다.</p>
+    <h3>실제 질문 예시 (= 나중에 AI 품질 테스트 문제)</h3>
+    <table>
+      <tr><th>#</th><th>질문</th><th>종류</th><th>분류</th></tr>
+      <tr><td>Q1</td><td>마법고 빛 심화수업 어떻게 깨?</td><td>진행 방법</td><td>시즌 / 마법고 / 없음 / 빛 심화수업</td></tr>
+      <tr><td>Q2</td><td>마법고 메인퀘스트가 뭐야?</td><td>목록·순서</td><td>시즌 / 마법고 / 없음 / 메인퀘스트</td></tr>
+      <tr><td>Q3</td><td>디비전3 하드모드 악몽 4단계 공략 알려 줘</td><td>단계별 공략</td><td>스토리 / 디비전3 / 하드 / 악몽 4단계</td></tr>
+      <tr><td>Q4</td><td>디비전3 하드모드 악몽 4단계에서 추천하는 직업 조합이 뭐야?</td><td>추천</td><td>스토리 / 디비전3 / 하드 / 악몽 4단계</td></tr>
+      <tr><td>Q5</td><td>파이어맨일 때 메인 스킬로 스매셔가 뜨면 어떻게 플레이하는 게 좋아?</td><td>상황별 대처</td><td>그 장면이 나온 영상의 폴더 / 메모에 "파이어맨 스매셔"</td></tr>
+    </table>
+    <p class="analogy">엘프고 질문 2개는 지난 시즌이라 뺐다. Q4·Q5처럼 "추천", "상황별 대처" 질문은 영상 속 설명 장면에 책갈피를 달아 두면 답할 수 있다.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">9</span>일정</h2>
+    <table>
+      <tr><th>단계</th><th>날짜</th><th>결과물</th></tr>
+      <tr><td>1. 기획</td><td>12/23 (수)</td><td><code>01-기획서.md</code></td></tr>
+      <tr><td>2. 요구사항</td><td>12/24 (목)</td><td><code>02-요구사항.md</code></td></tr>
+      <tr><td>3. 화면 설계</td><td>12/25 (금)</td><td><code>03-화면설계.md</code></td></tr>
+      <tr><td>4. 아키텍처</td><td>12/26 (토)</td><td><code>04-아키텍처.md</code>, <code>adr/</code></td></tr>
+      <tr><td>5. 상세 설계</td><td>12/27 (일) ~ 12/28 (월)</td><td><code>05-ERD.md</code>, <code>06-API명세.md</code></td></tr>
+      <tr class="rest"><td>휴식</td><td>12/29 (화) ~ 12/30 (수)</td><td>약속</td></tr>
+      <tr><td>6. 환경 세팅</td><td>12/31 (목)</td><td>빈 프로젝트 + CI</td></tr>
+      <tr class="rest"><td>휴식</td><td>1/1 (금)</td><td></td></tr>
+      <tr><td>7. 개발</td><td>1/2 (토) ~ 1/11 (월)</td><td>기능별 PR</td></tr>
+      <tr><td>8. 테스트</td><td>1/12 (화) ~ 1/13 (수)</td><td><code>07-테스트시나리오.md</code></td></tr>
+      <tr><td>9. 배포</td><td>1/14 (목)</td><td>서비스 주소, <code>08-배포.md</code></td></tr>
+      <tr><td>10. 사용자 테스트</td><td>1/15 (금) ~ 1/17 (일)</td><td><code>09-사용자테스트.md</code></td></tr>
+      <tr><td>11. 개선·회고</td><td>1/18 (월) ~ 1/20 (수)</td><td><code>10-회고.md</code></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>변경 기록</h2>
+    <table>
+      <tr><th>날짜</th><th>버전</th><th>바뀐 것</th><th>이유</th></tr>
+      <tr><td>12/21</td><td>v0.1</td><td>첫 초안 (글 공략 + AI)</td><td></td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>일정을 12/23~1/20으로 조정</td><td>12/29~30 약속, 1/1 휴식</td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>공략 대상을 스토리 모드 + 지금 열린 시즌 콘텐츠로 좁힘</td><td>공략이 의미 있는 콘텐츠만, 작게 시작</td></tr>
+      <tr class="key"><td>12/23</td><td>v0.2</td><td><b>방향 전환: 글 공략 AI → 영상 책갈피 + AI</b></td><td>게임 공략은 영상이 더 빠르고, 내 글 공략은 다른 사람에게 안 맞을 수 있음</td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>자유 채널을 "대상 아님"에서 빼고, 채널 → 모드 구조 설명 추가</td><td>자유 채널은 콘텐츠가 아니라 모드를 골라 방을 만드는 곳</td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>책갈피 분류 구조(4칸) 확정</td><td>난이도·악몽 단계·시나리오 등 게임 구조 반영</td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>질문 예시 5개로 확정 (엘프고 제외, 직업 조합·상황별 대처 추가)</td><td>지금 열린 콘텐츠 기준, 실제로 궁금한 질문</td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>데이터 모으는 방법: 직접 책갈피 작성(A) 확정, 크롤링 제외</td><td>약관·저작권 문제 없음, MVP는 영상 5~10개면 충분</td></tr>
+      <tr><td>12/23</td><td>v0.2</td><td>레포 이름 <code>zombie-guide</code> 확정, 사이트 이름은 배포 전까지 보류</td><td>이름 때문에 진행을 멈추지 않기</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span>완료 기준</h2>
+    <p>이 기획서를 <b>좀비고를 모르는 사람이 읽어도 "뭘 만드는지" 한 번에 이해</b>하면 1단계 완료.</p>
+  </section>
+</div>
+</body>
+</html>
